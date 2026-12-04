@@ -1,0 +1,331 @@
+/* 1. Variables: colores, espacios y bordes de la temática */
+:root {
+  --color-fondo: #1b1511;
+  --color-panel: #2a211b;
+  --color-pergamino: #f3e6cc;
+  --color-oro: #c6a15b;
+  --color-oro-oscuro: #8d6a2f;
+  --color-rojo: #7a2424;
+  --color-texto: #f7f1e6;
+  --color-texto-oscuro: #2b2118;
+  --radio: 12px;
+  --espacio: 16px;
+  --ancho: 1080px;
+  --fuente: Georgia, "Palatino Linotype", Palatino, serif;
+}
+
+/* 2. Reset básico y estilos base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente);
+  font-size: 18px;
+  line-height: 1.5;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-oro);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* 3. Mobile: desde 320px, una columna */
+@media (min-width: 320px) {
+  .contenedor {
+    width: 100%;
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: var(--espacio);
+  }
+
+  .cabecera {
+    background: #120e0b;
+    border-bottom: 4px solid var(--color-oro);
+  }
+
+  .marca {
+    margin: 0 0 12px;
+    color: var(--color-oro);
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-texto);
+    border: 1px solid var(--color-oro);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  .menu a[aria-current="page"] {
+    background: var(--color-oro);
+    color: var(--color-texto-oscuro);
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    color: var(--color-oro);
+  }
+
+  .intro {
+    margin-top: 0;
+  }
+
+  .estado {
+    margin: 0 0 var(--espacio);
+    padding: 12px;
+    background: var(--color-panel);
+    border-radius: 8px;
+  }
+
+  .estado-error {
+    border: 1px solid var(--color-rojo);
+  }
+
+  .oculto {
+    display: none;
+  }
+
+  .grilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio);
+  }
+
+  .card {
+    background: var(--color-pergamino);
+    color: var(--color-texto-oscuro);
+    border-radius: var(--radio);
+    overflow: hidden;
+    border: 1px solid #e4d3ae;
+    transition: transform 0.25s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: #3a2c22;
+  }
+
+  .card-nombre,
+  .card-casa {
+    margin: 0;
+    padding: 12px 16px;
+    border-top: 1px solid #ddcba6;
+  }
+
+  .bloque {
+    background: var(--color-pergamino);
+    color: var(--color-texto-oscuro);
+    border-radius: var(--radio);
+    padding: var(--espacio);
+    margin-bottom: var(--espacio);
+  }
+
+  .bloque h2,
+  .bloque h3 {
+    margin-top: 0;
+    color: var(--color-rojo);
+  }
+
+  .bloque a {
+    color: var(--color-rojo);
+  }
+
+  .contacto {
+    margin-bottom: var(--espacio);
+  }
+
+  .figura {
+    margin: 0 0 var(--espacio);
+  }
+
+  .figura img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .figura figcaption {
+    margin-top: 8px;
+  }
+
+  label,
+  fieldset {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid var(--color-oro-oscuro);
+    border-radius: 8px;
+    background: #fffaf1;
+    color: var(--color-texto-oscuro);
+  }
+
+  input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+  }
+
+  fieldset {
+    border: 1px solid var(--color-oro-oscuro);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .opcion {
+    display: block;
+    margin-top: 6px;
+  }
+
+  button {
+    width: 100%;
+    margin: 0 0 var(--espacio);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background: var(--color-oro);
+    color: var(--color-texto-oscuro);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--color-oro-oscuro);
+    color: var(--color-texto);
+  }
+
+  .casas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 var(--espacio);
+  }
+
+  .casa-boton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--color-oro);
+    background: var(--color-panel);
+    color: var(--color-texto);
+    cursor: pointer;
+  }
+
+  .casa-boton img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .casa-boton:hover {
+    background: #3a2e26;
+    color: var(--color-texto);
+  }
+
+  .casa-activa,
+  .casa-activa:hover {
+    background: var(--color-oro);
+    color: var(--color-texto-oscuro);
+  }
+
+  .lista {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .lista li {
+    margin-bottom: 8px;
+  }
+
+  .pie {
+    background: #120e0b;
+    border-top: 4px solid var(--color-oro);
+  }
+
+  .pie p {
+    margin: 0 0 8px;
+  }
+}
+
+/* 4. Tablet: dos columnas */
+@media (min-width: 768px) {
+  .menu {
+    flex-direction: row;
+  }
+
+  .menu a {
+    text-align: left;
+  }
+
+  .grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  button {
+    width: auto;
+  }
+}
+
+/* 5. Escritorio: tres columnas */
+@media (min-width: 1024px) {
+  .grilla {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

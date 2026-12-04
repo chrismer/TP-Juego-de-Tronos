@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | Juego de Tronos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="marca">Poniente</p>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      <h1>Contacto</h1>
+      <p class="intro">Dejá tu mensaje. No se envía a un servidor: queda guardado en este navegador.</p>
+
+      <div class="contacto">
+        <figure class="bloque figura">
+          <img src="https://thronesapi.com/assets/images/daenerys.jpg" alt="Retrato de Daenerys Targaryen">
+          <figcaption>Imagen de la API: Daenerys Targaryen.</figcaption>
+        </figure>
+
+        <form id="formulario-contacto" class="bloque" novalidate>
+          <h2>Escribí tu mensaje</h2>
+
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email">
+
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel">
+
+          <label for="fecha">Fecha en la que preferís la respuesta</label>
+          <input id="fecha" name="fecha" type="date">
+
+          <label for="casa">Casa</label>
+          <select id="casa" name="casa">
+            <option value="">Elegí una casa</option>
+            <option value="Stark">Stark</option>
+            <option value="Lannister">Lannister</option>
+            <option value="Targaryen">Targaryen</option>
+          </select>
+
+          <fieldset>
+            <legend>Motivo del mensaje</legend>
+            <label class="opcion"><input type="radio" name="motivo" value="Consulta"> Consulta</label>
+            <label class="opcion"><input type="radio" name="motivo" value="Alianza"> Propuesta de alianza</label>
+            <label class="opcion"><input type="radio" name="motivo" value="Otro"> Otro</label>
+          </fieldset>
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+
+      <section class="bloque">
+        <h2>Mensajes guardados</h2>
+        <p>Si recargás la página, esta lista sigue acá. Eso simula el POST.</p>
+        <ul id="lista-mensajes" class="lista"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Integrante: Mereles Christian</p>
+      <p><a href="https://github.com/chrismer/TP-Juego-de-Tronos">Repositorio en GitHub</a></p>
+      <p>Trabajo práctico de Desarrollo Web. Temática: Juego de Tronos.</p>
+    </div>
+  </footer>
+
+  <script src="js/contacto.js"></script>
+</body>
+</html>
