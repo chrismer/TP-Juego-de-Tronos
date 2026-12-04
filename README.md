@@ -92,27 +92,32 @@ Validación en `js/contacto.js`, con un `alert` distinto por cada caso:
 
 Si todo está bien, aparece el alerta de éxito, se resetea el formulario y el mensaje se suma a la lista.
 
-## Archivos
+## Estructura de carpetas
 
 ```text
-index.html
-contacto.html
-about.html
-README.md
-css/styles.css
-js/personajes.js
-js/contacto.js
-img/me.jpeg
-img/silla-got.jpg
-img/got-red.png
-img/casas/todas.png
-img/casas/stark.png
-img/casas/lannister.png
-img/casas/targaryen.png
-img/casas/baratheon.png
-img/casas/greyjoy.png
-img/casas/tyrell.png
-img/casas/otras.svg
+TP-Juego-de-Tronos/
+├── index.html
+├── contacto.html
+├── about.html
+├── README.md
+├── css/
+│   └── styles.css          # Variables, reset y grilla mobile first
+├── img/
+│   ├── me.jpeg             # Foto del integrante, en About
+│   ├── silla-got.jpg       # Fondo de todas las páginas
+│   ├── got-red.png         # Imagen de Contacto
+│   └── casas/
+│       ├── todas.png
+│       ├── stark.png
+│       ├── lannister.png
+│       ├── targaryen.png
+│       ├── baratheon.png
+│       ├── greyjoy.png
+│       ├── tyrell.png
+│       └── otras.svg
+└── js/
+    ├── personajes.js       # Pide la API, filtra por casa y dibuja las tarjetas
+    └── contacto.js         # Valida el formulario y lo guarda en localStorage
 ```
 
 ## Integrantes
