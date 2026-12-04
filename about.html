@@ -32,7 +32,7 @@
       <p class="intro">Sitio del trabajo práctico de Desarrollo Web, hecho con HTML, CSS y JavaScript.</p>
 
       <section class="bloque">
-        <h2>Equipo</h2>
+        <h2>Integrante</h2>
         <article class="integrante">
           <img class="foto-integrante" src="img/me.jpeg" alt="Mereles Christian sentado en el Trono de Hierro">
           <div>
@@ -45,32 +45,32 @@
 
       <section class="bloque">
         <h2>Temática y diseño</h2>
-        <p>Elegimos Juego de Tronos porque está en la lista de APIs de la consigna. La paleta es gris oscuro y bordo, más cerca de la serie que un dorado claro.</p>
+        <p>Elegí Juego de Tronos porque está en la lista de APIs de la consigna. La paleta es gris oscuro y bordo, más cerca de la serie que un dorado claro.</p>
         <p>Las tarjetas usan fondo gris carbón, con bordes redondeados. Al pasar el mouse, la tarjeta sube y el borde se pone bordo.</p>
         <p>Los títulos usan Cinzel, una serif libre parecida a la del título de la serie. El texto corrido usa Source Serif para que se pueda leer. La fuente oficial de la serie no se puede publicar en la web.</p>
       </section>
 
       <section class="bloque">
         <h2>API utilizada</h2>
-        <p>Usamos ThronesAPI. No pide clave. El navegador hace un GET a:</p>
+        <p>Usé ThronesAPI. No pide clave. El navegador pide los personajes a:</p>
         <p><a href="https://thronesapi.com/api/v2/Characters">https://thronesapi.com/api/v2/Characters</a></p>
         <p>Cada personaje llega como un objeto con estos campos: <code>id</code>, <code>firstName</code>, <code>lastName</code>, <code>fullName</code>, <code>title</code>, <code>family</code>, <code>image</code> e <code>imageUrl</code>.</p>
-        <p>En la tarjeta usamos la foto (<code>imageUrl</code>), el nombre (<code>fullName</code>), el título (<code>title</code>, por ejemplo "Mother of Dragons") y la casa (<code>family</code>). Si la casa viene vacía, o dice None o Unknown, mostramos "Sin casa".</p>
+        <p>En la tarjeta puse la foto (<code>imageUrl</code>), el nombre (<code>fullName</code>), el título (<code>title</code>, por ejemplo "Mother of Dragons") y la casa (<code>family</code>). Si la casa viene vacía, o dice None o Unknown, muestro "Sin casa".</p>
         <p>La API repite la misma casa con textos distintos, por ejemplo "Stark" y "House Stark". En el inicio hay una fila de escudos: al elegir uno, abajo quedan solo los personajes de esa casa. Las fotos de las tarjetas no son enlaces.</p>
-        <p>Las fotos salen de la propia API. No las subimos a Cloudinary ni las guardamos en el repositorio.</p>
+        <p>Las fotos salen de la propia API. No las subí a Cloudinary ni las guardé en el repositorio.</p>
       </section>
 
       <section class="bloque">
         <h2>Detalles técnicos</h2>
         <ul class="lista">
-          <li>Tres páginas HTML separadas, con la misma navegación y el mismo pie.</li>
-          <li>HTML semántico: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>figure</code> y <code>footer</code>.</li>
-          <li>CSS mobile first: variables en <code>:root</code>, reset, estilos desde 320px, tablet en 768px y escritorio en 1024px.</li>
-          <li>La grilla de tarjetas tiene 1 columna en el celular, 2 en la tablet y 4 en el escritorio. Todas las fotos ocupan el mismo cuadrado.</li>
-          <li>Los escudos filtran esa grilla en el navegador. No se vuelve a pedir la API.</li>
-          <li>JavaScript pide los datos con <code>fetch</code>, muestra "Cargando personajes..." y, si falla, un mensaje con botón para reintentar.</li>
-          <li>El formulario se valida en JavaScript. Los avisos salen con <code>alert</code>. Si está bien, se vacía el formulario.</li>
-          <li>La API solo permite leer. El envío del formulario se simula guardando el mensaje en <code>localStorage</code>, así no se pierde al recargar.</li>
+          <li>Hay tres páginas, con el mismo menú y el mismo pie.</li>
+          <li>Usé las etiquetas <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>figure</code> y <code>footer</code>.</li>
+          <li>El diseño parte del celular, desde 320 px. En tablet, desde 768 px, hay dos tarjetas por fila. En escritorio, desde 1024 px, hay cuatro.</li>
+          <li>Todas las fotos entran en el mismo cuadrado.</li>
+          <li>Los escudos filtran los personajes en la página. No se vuelve a pedir la lista.</li>
+          <li>Mientras llegan, se lee "Cargando personajes...". Si algo falla, aparece un botón para reintentar.</li>
+          <li>El formulario avisa con una alerta si falta un dato. Si está bien, se vacía.</li>
+          <li>El mensaje no se envía a internet. Queda guardado en este navegador y sigue ahí si se recarga la página.</li>
         </ul>
       </section>
     </div>

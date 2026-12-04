@@ -1,18 +1,16 @@
 # Trabajo práctico — Juego de Tronos
 
+![El Trono de Hierro con el título de Juego de Tronos](img/got-red.png)
+
 Sitio de tres páginas para la materia Desarrollo Web. Muestra personajes de Juego de Tronos con la API pública ThronesAPI.
 
 Integrante: Mereles Christian. Repositorio: [chrismer/TP-Juego-de-Tronos](https://github.com/chrismer/TP-Juego-de-Tronos).
 
 ## Cómo abrirlo
 
-Hay que abrirlo con un servidor local. Si se abre el archivo directo (`file://`), el navegador puede bloquear el `fetch`.
+En Cursor o en Visual Studio Code, clic derecho en `index.html` y elegir **Open with Live Server**. Se abre el navegador y aparecen los personajes.
 
-```bash
-python -m http.server 5500
-```
-
-Después entrar a `http://localhost:5500`.
+Con doble clic el sitio se ve, pero el navegador suele no dejar cargar los personajes.
 
 ## Páginas
 
@@ -120,7 +118,7 @@ TP-Juego-de-Tronos/
     └── contacto.js         # Valida el formulario y lo guarda en localStorage
 ```
 
-## Integrantes
+## Integrante
 
 | Integrante | Rol |
 | --- | --- |
