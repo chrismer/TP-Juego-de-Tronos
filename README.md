@@ -24,17 +24,18 @@ Las tres páginas comparten la navegación y el pie.
 
 ## Temática
 
-Paleta oscura, oro y rojo, con tarjetas color pergamino. La letra es Georgia porque ya viene en la computadora y se lee bien en un sitio de este estilo.
+Paleta gris oscura y bordo. Las tarjetas son gris carbón. Los títulos usan Cinzel, parecida a la del título de la serie. El texto corrido usa Source Serif.
 
 | Color | Uso | Variable |
 | --- | --- | --- |
-| `#1b1511` | Fondo | `--color-fondo` |
-| `#f3e6cc` | Tarjetas y bloques | `--color-pergamino` |
-| `#c6a15b` | Bordes, títulos, botones | `--color-oro` |
-| `#7a2424` | Títulos dentro de los bloques | `--color-rojo` |
-| `#f7f1e6` | Texto sobre el fondo oscuro | `--color-texto` |
+| `#121417` | Fondo | `--color-fondo` |
+| `#1c1f24` | Paneles | `--color-panel` |
+| `#23272e` | Tarjetas y bloques | `--color-pergamino` |
+| `#8d3040` | Bordes, títulos, botones | `--color-oro` |
+| `#e4c4c9` | Títulos dentro de los bloques | `--color-rojo` |
+| `#e7e5e2` | Texto | `--color-texto` |
 
-El CSS está en este orden, como pide la consigna: variables, reset, mobile desde 320px, tablet en 768px y escritorio en 1024px. La grilla pasa de 1 a 2 y después a 3 columnas.
+El CSS está en este orden, como pide la consigna: variables, reset, mobile desde 320px, tablet en 768px y escritorio en 1024px. La grilla pasa de 1 a 2 y después a 4 columnas. Cada foto entra en el mismo cuadrado.
 
 ## API
 
@@ -64,15 +65,16 @@ En la tarjeta se usan:
 
 | Campo | Dónde se ve |
 | --- | --- |
-| `imageUrl` | Foto |
-| `fullName` | Texto principal |
-| `family` | Texto secundario |
+| `imageUrl` | Foto, en un cuadrado igual para todas |
+| `fullName` | Nombre |
+| `title` | Título del personaje |
+| `family` | Casa |
 
 Hay 53 personajes. Algunos traen `family` vacío o con los textos `None`, `Unknown` o `Unkown`. En esos casos la tarjeta dice "Sin casa". El resto se muestra tal cual llega, aunque la API repita casas o tenga algún nombre mal escrito.
 
 En el inicio, una fila de escudos filtra esa lista. Los textos parecidos se agrupan: Stark, Lannister (también "Lanister"), Targaryen, Baratheon, Greyjoy, Tyrell y Otras. Al elegir una casa se vuelve a dibujar la grilla con los personajes que corresponden. "Todas" muestra la lista completa. Las fotos de las tarjetas no llevan a otra página.
 
-Las fotos no se guardan en este repositorio. El navegador las pide a `thronesapi.com`. La imagen del formulario es la misma fuente (`daenerys.jpg`).
+Las fotos de los personajes no se guardan en este repositorio. El navegador las pide a `thronesapi.com`. El fondo de todas las páginas es `img/silla-got.jpg`. En About está `img/me.jpeg`. En Contacto está `img/got-red.png`. Los escudos del filtro están en `img/casas/`.
 
 La API solo deja leer. Por eso el formulario no hace POST a ningún servidor: guarda el objeto en `localStorage` con la clave `mensajesContacto`. Al recargar, `contacto.js` vuelve a leer esa lista.
 
@@ -100,7 +102,17 @@ README.md
 css/styles.css
 js/personajes.js
 js/contacto.js
-img/casas/
+img/me.jpeg
+img/silla-got.jpg
+img/got-red.png
+img/casas/todas.png
+img/casas/stark.png
+img/casas/lannister.png
+img/casas/targaryen.png
+img/casas/baratheon.png
+img/casas/greyjoy.png
+img/casas/tyrell.png
+img/casas/otras.svg
 ```
 
 ## Integrantes

@@ -12,13 +12,13 @@ var personajesCargados = [];
 var casaElegida = "todas";
 
 var CASAS = [
-  { id: "todas", nombre: "Todas", archivo: "todas.svg" },
-  { id: "stark", nombre: "Stark", archivo: "stark.svg" },
-  { id: "lannister", nombre: "Lannister", archivo: "lannister.svg" },
-  { id: "targaryen", nombre: "Targaryen", archivo: "targaryen.svg" },
-  { id: "baratheon", nombre: "Baratheon", archivo: "baratheon.svg" },
-  { id: "greyjoy", nombre: "Greyjoy", archivo: "greyjoy.svg" },
-  { id: "tyrell", nombre: "Tyrell", archivo: "tyrell.svg" },
+  { id: "todas", nombre: "Todas", archivo: "todas.png" },
+  { id: "stark", nombre: "Stark", archivo: "stark.png" },
+  { id: "lannister", nombre: "Lannister", archivo: "lannister.png" },
+  { id: "targaryen", nombre: "Targaryen", archivo: "targaryen.png" },
+  { id: "baratheon", nombre: "Baratheon", archivo: "baratheon.png" },
+  { id: "greyjoy", nombre: "Greyjoy", archivo: "greyjoy.png" },
+  { id: "tyrell", nombre: "Tyrell", archivo: "tyrell.png" },
   { id: "otras", nombre: "Otras", archivo: "otras.svg" }
 ];
 
@@ -100,6 +100,7 @@ function crearCard(personaje) {
   var card = document.createElement("article");
   var imagen = document.createElement("img");
   var nombre = document.createElement("h3");
+  var titulo = document.createElement("p");
   var casa = document.createElement("p");
 
   card.className = "card";
@@ -110,11 +111,15 @@ function crearCard(personaje) {
   nombre.className = "card-nombre";
   nombre.textContent = personaje.fullName;
 
+  titulo.className = "card-titulo";
+  titulo.textContent = (personaje.title || "").trim();
+
   casa.className = "card-casa";
   casa.textContent = textoCasa(personaje.family);
 
   card.appendChild(imagen);
   card.appendChild(nombre);
+  card.appendChild(titulo);
   card.appendChild(casa);
 
   return card;

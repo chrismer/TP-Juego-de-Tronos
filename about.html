@@ -4,12 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Juego de Tronos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor">
-      <p class="marca">Poniente</p>
+      <div class="marca">
+        <p class="marca-titulo">Juego de Tronos</p>
+        <p class="marca-sub">Poniente</p>
+      </div>
       <nav aria-label="Principal">
         <ul class="menu">
           <li><a href="index.html">Inicio</a></li>
@@ -27,18 +33,21 @@
 
       <section class="bloque">
         <h2>Equipo</h2>
-        <article>
-          <h3>Mereles Christian</h3>
-          <p><strong>Rol:</strong> desarrollo del sitio.</p>
-          <p><strong>Responsabilidad:</strong> armar las tres páginas, consumir la API, validar el formulario y escribir la documentación.</p>
+        <article class="integrante">
+          <img class="foto-integrante" src="img/me.jpeg" alt="Mereles Christian sentado en el Trono de Hierro">
+          <div>
+            <h3>Mereles Christian</h3>
+            <p><strong>Rol:</strong> desarrollo del sitio.</p>
+            <p><strong>Responsabilidad:</strong> armar las tres páginas, consumir la API, validar el formulario y escribir la documentación.</p>
+          </div>
         </article>
       </section>
 
       <section class="bloque">
         <h2>Temática y diseño</h2>
-        <p>Elegimos Juego de Tronos porque está en la lista de APIs de la consigna. La paleta es oscura, con oro y rojo, para que se parezca a un ambiente medieval y no a un sitio genérico.</p>
-        <p>Las tarjetas usan fondo color pergamino para que la foto y el texto se lean bien sobre el fondo oscuro. Los bordes son redondeados y, al pasar el mouse, la tarjeta sube con una transición corta.</p>
-        <p>La letra es Georgia, una serif que ya trae el sistema. No usamos una fuente de internet para no depender de otro servicio.</p>
+        <p>Elegimos Juego de Tronos porque está en la lista de APIs de la consigna. La paleta es gris oscuro y bordo, más cerca de la serie que un dorado claro.</p>
+        <p>Las tarjetas usan fondo gris carbón, con bordes redondeados. Al pasar el mouse, la tarjeta sube y el borde se pone bordo.</p>
+        <p>Los títulos usan Cinzel, una serif libre parecida a la del título de la serie. El texto corrido usa Source Serif para que se pueda leer. La fuente oficial de la serie no se puede publicar en la web.</p>
       </section>
 
       <section class="bloque">
@@ -46,7 +55,7 @@
         <p>Usamos ThronesAPI. No pide clave. El navegador hace un GET a:</p>
         <p><a href="https://thronesapi.com/api/v2/Characters">https://thronesapi.com/api/v2/Characters</a></p>
         <p>Cada personaje llega como un objeto con estos campos: <code>id</code>, <code>firstName</code>, <code>lastName</code>, <code>fullName</code>, <code>title</code>, <code>family</code>, <code>image</code> e <code>imageUrl</code>.</p>
-        <p>En la tarjeta usamos tres datos: la foto (<code>imageUrl</code>), el nombre (<code>fullName</code>) y la casa (<code>family</code>). Si la casa viene vacía, o dice None o Unknown, mostramos "Sin casa" para que la tarjeta igual tenga el segundo texto.</p>
+        <p>En la tarjeta usamos la foto (<code>imageUrl</code>), el nombre (<code>fullName</code>), el título (<code>title</code>, por ejemplo "Mother of Dragons") y la casa (<code>family</code>). Si la casa viene vacía, o dice None o Unknown, mostramos "Sin casa".</p>
         <p>La API repite la misma casa con textos distintos, por ejemplo "Stark" y "House Stark". En el inicio hay una fila de escudos: al elegir uno, abajo quedan solo los personajes de esa casa. Las fotos de las tarjetas no son enlaces.</p>
         <p>Las fotos salen de la propia API. No las subimos a Cloudinary ni las guardamos en el repositorio.</p>
       </section>
@@ -57,7 +66,7 @@
           <li>Tres páginas HTML separadas, con la misma navegación y el mismo pie.</li>
           <li>HTML semántico: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>figure</code> y <code>footer</code>.</li>
           <li>CSS mobile first: variables en <code>:root</code>, reset, estilos desde 320px, tablet en 768px y escritorio en 1024px.</li>
-          <li>La grilla de tarjetas tiene 1 columna en el celular, 2 en la tablet y 3 en el escritorio.</li>
+          <li>La grilla de tarjetas tiene 1 columna en el celular, 2 en la tablet y 4 en el escritorio. Todas las fotos ocupan el mismo cuadrado.</li>
           <li>Los escudos filtran esa grilla en el navegador. No se vuelve a pedir la API.</li>
           <li>JavaScript pide los datos con <code>fetch</code>, muestra "Cargando personajes..." y, si falla, un mensaje con botón para reintentar.</li>
           <li>El formulario se valida en JavaScript. Los avisos salen con <code>alert</code>. Si está bien, se vacía el formulario.</li>

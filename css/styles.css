@@ -1,17 +1,19 @@
 /* 1. Variables: colores, espacios y bordes de la temática */
 :root {
-  --color-fondo: #1b1511;
-  --color-panel: #2a211b;
-  --color-pergamino: #f3e6cc;
-  --color-oro: #c6a15b;
-  --color-oro-oscuro: #8d6a2f;
-  --color-rojo: #7a2424;
-  --color-texto: #f7f1e6;
-  --color-texto-oscuro: #2b2118;
+  --color-fondo: #121417;
+  --color-panel: #1c1f24;
+  --color-pergamino: #23272e;
+  --color-oro: #8d3040;
+  --color-oro-oscuro: #641f2c;
+  --color-rojo: #e4c4c9;
+  --color-texto: #e7e5e2;
+  --color-texto-oscuro: #e7e5e2;
+  --color-linea: #3a3f47;
   --radio: 12px;
   --espacio: 16px;
   --ancho: 1080px;
-  --fuente: Georgia, "Palatino Linotype", Palatino, serif;
+  --fuente-titulo: "Cinzel", Georgia, serif;
+  --fuente: "Source Serif 4", Georgia, serif;
 }
 
 /* 2. Reset básico y estilos base */
@@ -29,8 +31,12 @@ body {
   font-family: var(--fuente);
   font-size: 18px;
   line-height: 1.5;
-  background: var(--color-fondo);
   color: var(--color-texto);
+  background-color: var(--color-fondo);
+  background-image: linear-gradient(rgba(12, 13, 16, 0.72), rgba(12, 13, 16, 0.78)), url("../img/silla-got.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 main {
@@ -44,6 +50,18 @@ img {
 
 a {
   color: var(--color-oro);
+}
+
+h1,
+h2,
+h3,
+.marca-titulo,
+.marca-sub,
+.menu a,
+.card-nombre,
+button {
+  font-family: var(--fuente-titulo);
+  letter-spacing: 0.03em;
 }
 
 h1,
@@ -69,15 +87,32 @@ textarea {
   }
 
   .cabecera {
-    background: #120e0b;
-    border-bottom: 4px solid var(--color-oro);
+    background: rgba(14, 15, 18, 0.9);
+    border-bottom: 3px solid var(--color-oro);
   }
 
   .marca {
-    margin: 0 0 12px;
+    margin: 0 0 14px;
+    text-align: center;
+  }
+
+  .marca-titulo {
+    margin: 0;
     color: var(--color-oro);
-    font-size: 1.4rem;
-    letter-spacing: 0.04em;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .marca-sub {
+    margin: 6px 0 0;
+    color: var(--color-rojo);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
   }
 
   .menu {
@@ -94,14 +129,24 @@ textarea {
     text-align: center;
     text-decoration: none;
     color: var(--color-texto);
-    border: 1px solid var(--color-oro);
+    border: 1px solid var(--color-linea);
     border-radius: 8px;
     padding: 8px 12px;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .menu a:hover {
+    color: #f6ecee;
+    background: rgba(141, 48, 64, 0.55);
+    border-color: var(--color-oro);
+    cursor: pointer;
   }
 
   .menu a[aria-current="page"] {
     background: var(--color-oro);
-    color: var(--color-texto-oscuro);
+    border-color: var(--color-oro);
+    color: #f6ecee;
   }
 
   h1 {
@@ -139,27 +184,48 @@ textarea {
     color: var(--color-texto-oscuro);
     border-radius: var(--radio);
     overflow: hidden;
-    border: 1px solid #e4d3ae;
+    border: 1px solid var(--color-linea);
     transition: transform 0.25s ease;
     cursor: default;
   }
 
   .card:hover {
     transform: translateY(-6px);
+    border-color: var(--color-oro);
   }
 
   .card img {
     width: 100%;
-    height: 240px;
+    aspect-ratio: 1 / 1;
+    height: auto;
     object-fit: cover;
-    background: #3a2c22;
+    object-position: center 20%;
+    background: #16181c;
   }
 
   .card-nombre,
+  .card-titulo,
   .card-casa {
     margin: 0;
     padding: 12px 16px;
-    border-top: 1px solid #ddcba6;
+  }
+
+  .card-nombre {
+    border-top: 1px solid var(--color-linea);
+    padding-bottom: 0;
+  }
+
+  .card-titulo {
+    padding-top: 4px;
+    padding-bottom: 0;
+    font-family: var(--fuente);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    color: var(--color-rojo);
+  }
+
+  .card-casa {
+    padding-top: 4px;
   }
 
   .bloque {
@@ -168,6 +234,21 @@ textarea {
     border-radius: var(--radio);
     padding: var(--espacio);
     margin-bottom: var(--espacio);
+  }
+
+  .integrante {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .foto-integrante {
+    width: 100%;
+    max-width: 260px;
+    height: 320px;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 8px;
   }
 
   .bloque h2,
@@ -190,8 +271,9 @@ textarea {
 
   .figura img {
     width: 100%;
-    height: 280px;
+    height: 320px;
     object-fit: cover;
+    object-position: center;
     border-radius: 8px;
   }
 
@@ -213,8 +295,8 @@ textarea {
     padding: 8px;
     border: 1px solid var(--color-oro-oscuro);
     border-radius: 8px;
-    background: #fffaf1;
-    color: var(--color-texto-oscuro);
+    background: #16181c;
+    color: var(--color-texto);
   }
 
   input[type="radio"] {
@@ -267,22 +349,43 @@ textarea {
     background: var(--color-panel);
     color: var(--color-texto);
     cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   }
 
   .casa-boton img {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    padding: 3px;
+    background: #e6e2da;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
   }
 
   .casa-boton:hover {
-    background: #3a2e26;
-    color: var(--color-texto);
+    transform: translateY(-3px);
+    border-color: #c45a68;
+    background: rgba(141, 48, 64, 0.72);
+    color: #f6ecee;
+    cursor: pointer;
+  }
+
+  .casa-boton:hover img {
+    transform: scale(1.08);
+    cursor: pointer;
   }
 
   .casa-activa,
   .casa-activa:hover {
     background: var(--color-oro);
-    color: var(--color-texto-oscuro);
+    border-color: var(--color-oro);
+    color: #f6ecee;
+  }
+
+  .casa-activa:hover {
+    background: #a33b4c;
+    border-color: #c45a68;
   }
 
   .lista {
@@ -295,8 +398,8 @@ textarea {
   }
 
   .pie {
-    background: #120e0b;
-    border-top: 4px solid var(--color-oro);
+    background: rgba(14, 15, 18, 0.9);
+    border-top: 3px solid var(--color-oro);
   }
 
   .pie p {
@@ -306,12 +409,34 @@ textarea {
 
 /* 4. Tablet: dos columnas */
 @media (min-width: 768px) {
+  .cabecera .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .marca {
+    margin: 0;
+    text-align: left;
+  }
+
+  .marca-titulo {
+    font-size: 1.7rem;
+  }
+
   .menu {
     flex-direction: row;
+    flex-shrink: 0;
   }
 
   .menu a {
     text-align: left;
+  }
+
+  .integrante {
+    flex-direction: row;
+    align-items: center;
   }
 
   .grilla {
@@ -323,9 +448,9 @@ textarea {
   }
 }
 
-/* 5. Escritorio: tres columnas */
+/* 5. Escritorio: cuatro columnas */
 @media (min-width: 1024px) {
   .grilla {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
   }
 }
